@@ -1,0 +1,234 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="About Me"
+  description="Discover the story of Daniele Pellegri, Roman artisan creator of unique jewelry from reclaimed materials."
+>
+  <!-- Hero -->
+  <section class="py-20 md:py-28 relative overflow-hidden" style="background-color: var(--color-bg-dark);">
+    <div class="absolute inset-0 texture-grid opacity-20"></div>
+
+    <div class="container-custom relative z-10">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <!-- Image -->
+        <div class="relative">
+          <div
+            class="aspect-[4/5] relative overflow-hidden border"
+            style="background-color: var(--color-bg-mid); border-color: var(--color-metal);"
+          >
+            <!-- Artisan Photo -->
+            <img
+              src="/images/dani-about.jpg"
+              alt="Daniele Pellegri - Artisan"
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+
+            <!-- Corner brackets -->
+            <div class="absolute top-4 left-4 w-8 h-8 border-l-2 border-t-2" style="border-color: var(--color-neon-blue);"></div>
+            <div class="absolute top-4 right-4 w-8 h-8 border-r-2 border-t-2" style="border-color: var(--color-neon-blue);"></div>
+            <div class="absolute bottom-4 left-4 w-8 h-8 border-l-2 border-b-2" style="border-color: var(--color-neon-pink);"></div>
+            <div class="absolute bottom-4 right-4 w-8 h-8 border-r-2 border-b-2" style="border-color: var(--color-neon-pink);"></div>
+          </div>
+
+          <!-- Offset border -->
+          <div class="absolute -bottom-4 -right-4 w-full h-full border -z-10" style="border-color: var(--color-metal);"></div>
+
+          <!-- Tag -->
+          <div class="absolute -top-3 left-6 px-3 py-1" style="background-color: var(--color-bg-dark);">
+            <span class="font-mono text-[10px] uppercase tracking-widest" style="color: var(--color-neon-blue);">
+              [ The Artisan ]
+            </span>
+          </div>
+        </div>
+
+        <!-- Content -->
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest mb-4 block" style="color: var(--color-neon-pink);">
+            // About Me
+          </span>
+          <h1 class="section-title" style="color: var(--color-text-primary);">
+            Daniele<br />Pellegri
+          </h1>
+
+          <div class="mt-6 mb-8 p-4 border-l-2" style="border-color: var(--color-neon-blue);">
+            <p class="font-mono text-sm italic" style="color: var(--color-text-secondary);">
+              "I don't create jewelry. <span style="color: var(--color-neon-pink);">I reclaim materials the world has discarded and give them a second life.</span>"
+            </p>
+          </div>
+
+          <p class="font-mono text-sm mb-4" style="color: var(--color-text-muted);">
+            I'm a Roman artisan with an obsession: transforming reclaimed materials into unique pieces. Forgotten metals, resins, wood, bone, plastics - everything others throw away, I forge.
+          </p>
+          <p class="font-mono text-sm" style="color: var(--color-text-muted);">
+            In my Rome workshop I work without molds, without industrial machinery. Just hands, fire, patience. Every ring that leaves here is impossible to replicate.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- My Journey -->
+  <section class="py-20 md:py-28" style="background-color: var(--color-bg-mid);">
+    <div class="container-custom">
+      <div class="max-w-3xl mx-auto">
+        <span class="font-mono text-xs uppercase tracking-widest mb-4 block text-center" style="color: var(--color-neon-orange);">
+          // Timeline
+        </span>
+        <h2 class="section-title text-center mb-16" style="color: var(--color-text-primary);">The Journey</h2>
+
+        <div class="space-y-8">
+          <div class="flex gap-6 group">
+            <div
+              class="flex-shrink-0 w-16 h-16 flex items-center justify-center border transition-all duration-300 group-hover:border-[var(--color-neon-blue)] group-hover:shadow-[0_0_20px_rgba(0,212,255,0.2)]"
+              style="border-color: var(--color-metal); background-color: var(--color-bg-dark);"
+            >
+              <span class="font-mono text-sm font-bold" style="color: var(--color-neon-blue);">01</span>
+            </div>
+            <div class="pt-2">
+              <h3 class="font-display text-xl font-bold uppercase mb-2 group-hover:text-[var(--color-neon-blue)] transition-colors" style="color: var(--color-text-primary);">
+                The Discovery
+              </h3>
+              <p class="font-mono text-sm" style="color: var(--color-text-muted);">
+                It all started by chance, experimenting with reclaimed resins and metals. I discovered that in "scrap" materials lies a raw beauty just waiting to be revealed.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex gap-6 group">
+            <div
+              class="flex-shrink-0 w-16 h-16 flex items-center justify-center border transition-all duration-300 group-hover:border-[var(--color-neon-pink)] group-hover:shadow-[0_0_20px_rgba(255,0,110,0.2)]"
+              style="border-color: var(--color-metal); background-color: var(--color-bg-dark);"
+            >
+              <span class="font-mono text-sm font-bold" style="color: var(--color-neon-pink);">02</span>
+            </div>
+            <div class="pt-2">
+              <h3 class="font-display text-xl font-bold uppercase mb-2 group-hover:text-[var(--color-neon-pink)] transition-colors" style="color: var(--color-text-primary);">
+                The Forge
+              </h3>
+              <p class="font-mono text-sm" style="color: var(--color-text-muted);">
+                I learned to work materials with my hands. No molds, no mass production. Every combination of metal, resin, wood and pigment opens new creative paths.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex gap-6 group">
+            <div
+              class="flex-shrink-0 w-16 h-16 flex items-center justify-center border transition-all duration-300 group-hover:border-[var(--color-neon-orange)] group-hover:shadow-[0_0_20px_rgba(255,107,53,0.2)]"
+              style="border-color: var(--color-metal); background-color: var(--color-bg-dark);"
+            >
+              <span class="font-mono text-sm font-bold" style="color: var(--color-neon-orange);">03</span>
+            </div>
+            <div class="pt-2">
+              <h3 class="font-display text-xl font-bold uppercase mb-2 group-hover:text-[var(--color-neon-orange)] transition-colors" style="color: var(--color-text-primary);">
+                DaniCreations
+              </h3>
+              <p class="font-mono text-sm" style="color: var(--color-text-muted);">
+                Today DaniCreations is my mission: giving a second life to discarded materials, transforming them into unique pieces for people seeking something unrepeatable.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Materials -->
+  <section class="py-20 md:py-28 relative" style="background-color: var(--color-bg-dark);">
+    <div class="absolute inset-0 texture-noise opacity-30"></div>
+
+    <div class="container-custom relative z-10">
+      <span class="font-mono text-xs uppercase tracking-widest mb-4 block text-center" style="color: var(--color-neon-green);">
+        // Raw Materials
+      </span>
+      <h2 class="section-title text-center mb-4" style="color: var(--color-text-primary);">My Materials</h2>
+      <p class="font-mono text-sm text-center max-w-xl mx-auto mb-16" style="color: var(--color-text-secondary);">
+        I work with everything others discard.
+        <span style="color: var(--color-neon-blue);">Every material has a story.</span>
+      </p>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="card p-6">
+          <div class="w-12 h-12 flex items-center justify-center mb-4 border-2 font-display text-xl font-bold" style="color: var(--color-neon-blue); border-color: var(--color-neon-blue);">
+            Fe
+          </div>
+          <h3 class="font-display font-bold uppercase mb-2" style="color: var(--color-text-primary);">Reclaimed Metals</h3>
+          <p class="font-mono text-xs" style="color: var(--color-text-muted);">
+            Metal alloys, industrial scraps, machinery fragments. Metal has memory, and I preserve it.
+          </p>
+        </div>
+
+        <div class="card p-6">
+          <div class="w-12 h-12 flex items-center justify-center mb-4 border-2 font-display text-xl font-bold" style="color: var(--color-neon-pink); border-color: var(--color-neon-pink);">
+            Rx
+          </div>
+          <h3 class="font-display font-bold uppercase mb-2" style="color: var(--color-text-primary);">Epoxy Resins</h3>
+          <p class="font-mono text-xs" style="color: var(--color-text-muted);">
+            Layered casts, inclusions, pigments. Chemistry meets art to create impossible depths.
+          </p>
+        </div>
+
+        <div class="card p-6">
+          <div class="w-12 h-12 flex items-center justify-center mb-4 border-2 font-display text-xl font-bold" style="color: var(--color-neon-orange); border-color: var(--color-neon-orange);">
+            Or
+          </div>
+          <h3 class="font-display font-bold uppercase mb-2" style="color: var(--color-text-primary);">Wood & Bone</h3>
+          <p class="font-mono text-xs" style="color: var(--color-text-muted);">
+            Recovered and stabilized organic materials. Natural textures that tell of time.
+          </p>
+        </div>
+
+        <div class="card p-6">
+          <div class="w-12 h-12 flex items-center justify-center mb-4 border-2 font-display text-xl font-bold" style="color: var(--color-neon-green); border-color: var(--color-neon-green);">
+            Pg
+          </div>
+          <h3 class="font-display font-bold uppercase mb-2" style="color: var(--color-text-primary);">Pigments</h3>
+          <p class="font-mono text-xs" style="color: var(--color-text-muted);">
+            Unique and unrepeatable colorations. Every shade is born from the instinct of the moment.
+          </p>
+        </div>
+
+        <div class="card p-6">
+          <div class="w-12 h-12 flex items-center justify-center mb-4 border-2 font-display text-xl font-bold" style="color: var(--color-text-secondary); border-color: var(--color-metal);">
+            Pl
+          </div>
+          <h3 class="font-display font-bold uppercase mb-2" style="color: var(--color-text-primary);">Recycled Plastics</h3>
+          <p class="font-mono text-xs" style="color: var(--color-text-muted);">
+            From waste to jewelry. Melted plastic reshaped into new forms.
+          </p>
+        </div>
+
+        <div class="card p-6">
+          <div class="w-12 h-12 flex items-center justify-center mb-4 border-2 font-display text-xl font-bold" style="color: var(--color-text-secondary); border-color: var(--color-metal);">
+            ++
+          </div>
+          <h3 class="font-display font-bold uppercase mb-2" style="color: var(--color-text-primary);">And More</h3>
+          <p class="font-mono text-xs" style="color: var(--color-text-muted);">
+            Stones, glass, fibers... if it has a story, I can transform it.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-20 relative overflow-hidden" style="background-color: var(--color-bg-mid);">
+    <div class="absolute inset-0 opacity-20">
+      <div class="absolute top-1/2 left-1/4 w-64 h-64 rounded-full blur-3xl" style="background: var(--color-neon-blue);"></div>
+      <div class="absolute top-1/2 right-1/4 w-64 h-64 rounded-full blur-3xl" style="background: var(--color-neon-pink);"></div>
+    </div>
+
+    <div class="container-custom relative z-10 text-center">
+      <h2 class="text-3xl md:text-4xl lg:text-5xl font-display font-bold uppercase mb-6" style="color: var(--color-text-primary);">
+        Want A<br /><span class="text-gradient">Unique Piece?</span>
+      </h2>
+      <p class="font-mono text-sm mb-8 max-w-xl mx-auto" style="color: var(--color-text-secondary);">
+        Contact me to discuss your idea. Together we'll create something no one else will ever have.
+      </p>
+      <a href="/en/contact" class="btn-primary">
+        Contact Me
+      </a>
+    </div>
+  </section>
+</BaseLayout>

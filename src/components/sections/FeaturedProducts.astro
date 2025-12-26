@@ -1,0 +1,109 @@
+---
+// Featured Products Section - Industrial Style
+import { getLangFromUrl, getRouteForLang } from '../../i18n/translations';
+
+const lang = getLangFromUrl(Astro.url);
+const langPrefix = lang === 'it' ? '' : `/${lang}`;
+const collectionRoute = langPrefix + getRouteForLang('/collezione', lang);
+const productsBase = lang === 'it' ? '/prodotti' : '/en/products';
+
+const content = {
+  it: {
+    subtitle: '// Collezione',
+    title1: 'Pezzi',
+    title2: 'Disponibili',
+    viewAll: 'Vedi tutti →',
+    open: '[ Apri ]',
+    unique: 'Pezzo unico • Disponibile',
+  },
+  en: {
+    subtitle: '// Collection',
+    title1: 'Available',
+    title2: 'Pieces',
+    viewAll: 'View all →',
+    open: '[ Open ]',
+    unique: 'Unique piece • Available',
+  },
+};
+
+const c = content[lang];
+
+const placeholderProducts = [
+  { title: 'Azzurro Oceano', category: 'resina', slug: 'anello-azzurro-oceano', color: '#00D4FF' },
+  { title: 'Rosso Rubino', category: 'resina', slug: 'anello-rosso-rubino', color: '#FF006E' },
+  { title: 'Oro & Resina', category: 'mix', slug: 'anello-oro-resina', color: '#FF6B35' },
+  { title: 'Marmorizzato', category: 'inclusioni', slug: 'anello-marmorizzato', color: '#39FF14' },
+  { title: 'Fucsia Bold', category: 'resina', slug: 'anello-fucsia-bold', color: '#FF006E' },
+  { title: 'Silver Minimal', category: 'metallo', slug: 'anello-silver-minimal', color: '#A0A0A0' },
+];
+---
+
+<section class="py-20 md:py-28" style="background-color: var(--color-bg-mid);">
+  <div class="container-custom">
+    <!-- Header -->
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-12">
+      <div>
+        <span class="font-mono text-xs uppercase tracking-widest mb-2 block" style="color: var(--color-neon-blue);">
+          {c.subtitle}
+        </span>
+        <h2 class="section-title" style="color: var(--color-text-primary);">
+          {c.title1}<br />{c.title2}
+        </h2>
+      </div>
+      <a href={collectionRoute} class="btn-secondary text-sm">
+        {c.viewAll}
+      </a>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+      {placeholderProducts.map((product, index) => (
+        <a
+          href={`${productsBase}/${product.slug}`}
+          class="group card p-0 relative overflow-hidden"
+        >
+          <!-- Image placeholder with gradient -->
+          <div class="aspect-square relative overflow-hidden" style="background-color: var(--color-bg-dark);">
+            <div
+              class="absolute inset-0 opacity-30 group-hover:opacity-50 transition-opacity duration-300"
+              style={`background: radial-gradient(circle at 50% 50%, ${product.color}40, transparent 70%);`}
+            ></div>
+
+            <!-- Badge -->
+            <span class="badge absolute top-4 left-4 z-10">
+              #{String(index + 1).padStart(3, '0')}
+            </span>
+
+            <!-- Category tag -->
+            <span class="badge-outline absolute top-4 right-4 z-10 text-[10px]">
+              {product.category}
+            </span>
+
+            <!-- Hover overlay -->
+            <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300" style="background-color: rgba(13, 13, 13, 0.8);">
+              <span class="font-mono text-sm uppercase tracking-widest" style="color: var(--color-neon-blue);">
+                {c.open}
+              </span>
+            </div>
+
+            <!-- Corner accent -->
+            <div class="absolute bottom-0 right-0 w-16 h-16">
+              <div class="absolute bottom-0 right-0 w-full h-[2px] group-hover:bg-[var(--color-neon-blue)] transition-colors" style="background-color: var(--color-metal);"></div>
+              <div class="absolute bottom-0 right-0 h-full w-[2px] group-hover:bg-[var(--color-neon-blue)] transition-colors" style="background-color: var(--color-metal);"></div>
+            </div>
+          </div>
+
+          <!-- Content -->
+          <div class="p-4" style="border-top: 1px solid var(--color-metal);">
+            <h3 class="font-display text-lg font-bold uppercase group-hover:text-[var(--color-neon-blue)] transition-colors" style="color: var(--color-text-primary);">
+              {product.title}
+            </h3>
+            <p class="font-mono text-xs mt-1" style="color: var(--color-text-muted);">
+              {c.unique}
+            </p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

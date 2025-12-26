@@ -1,0 +1,351 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== DANICREATIONS - INDUSTRIAL/RAW DESIGN SYSTEM ===== */
+
+:root {
+  /* Typography - Industrial */
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-body: 'Inter', sans-serif;
+
+  /* Accents - Neon (dai colori degli anelli) */
+  --color-neon-blue: #00D4FF;
+  --color-neon-pink: #FF006E;
+  --color-neon-orange: #FF6B35;
+  --color-neon-green: #39FF14;
+}
+
+/* ===== DARK MODE (default) ===== */
+:root, [data-theme="dark"] {
+  /* Base - Dark & Raw */
+  --color-bg-dark: #0D0D0D;
+  --color-bg-mid: #1A1A1A;
+  --color-bg-light: #252525;
+  --color-surface: #2D2D2D;
+
+  /* Text */
+  --color-text-primary: #F5F5F5;
+  --color-text-secondary: #A0A0A0;
+  --color-text-muted: #666666;
+
+  /* Industrial */
+  --color-metal: #4A4A4A;
+  --color-rust: #8B4513;
+  --color-concrete: #3D3D3D;
+
+  /* Header */
+  --color-header-bg: rgba(13, 13, 13, 0.95);
+}
+
+/* ===== LIGHT MODE ===== */
+[data-theme="light"] {
+  /* Base - Light Industrial */
+  --color-bg-dark: #F5F5F5;
+  --color-bg-mid: #E8E8E8;
+  --color-bg-light: #FFFFFF;
+  --color-surface: #FAFAFA;
+
+  /* Text */
+  --color-text-primary: #1A1A1A;
+  --color-text-secondary: #4A4A4A;
+  --color-text-muted: #808080;
+
+  /* Industrial */
+  --color-metal: #C0C0C0;
+  --color-rust: #A0522D;
+  --color-concrete: #D3D3D3;
+
+  /* Header */
+  --color-header-bg: rgba(245, 245, 245, 0.95);
+}
+
+/* ===== BASE STYLES ===== */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Smooth theme transition */
+  html, body, * {
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.2s ease;
+  }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--color-text-primary);
+    background-color: var(--color-bg-dark);
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    color: var(--color-text-primary);
+    line-height: 1.1;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+  }
+
+  a {
+    color: var(--color-neon-blue);
+    transition: all 0.2s ease;
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: var(--color-neon-pink);
+    text-shadow: 0 0 10px var(--color-neon-pink);
+  }
+
+  ::selection {
+    background-color: var(--color-neon-pink);
+    color: var(--color-bg-dark);
+  }
+
+  /* Scrollbar industrial */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-bg-dark);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-metal);
+    border-radius: 0;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-neon-blue);
+  }
+}
+
+/* ===== TEXTURES ===== */
+.texture-noise {
+  position: relative;
+}
+.texture-noise::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.texture-grid {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+/* ===== COMPONENT CLASSES ===== */
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-8 py-4 text-sm font-bold uppercase tracking-widest transition-all duration-200;
+    font-family: var(--font-display);
+    background-color: var(--color-neon-blue);
+    color: var(--color-bg-dark);
+    border: none;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  }
+
+  .btn-primary:hover {
+    background-color: var(--color-neon-pink);
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px rgba(255, 0, 110, 0.5);
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-8 py-4 text-sm font-bold uppercase tracking-widest transition-all duration-200;
+    font-family: var(--font-display);
+    background-color: transparent;
+    color: var(--color-text-primary);
+    border: 2px solid var(--color-text-primary);
+  }
+
+  .btn-secondary:hover {
+    background-color: var(--color-text-primary);
+    color: var(--color-bg-dark);
+  }
+
+  .btn-neon {
+    @apply inline-flex items-center justify-center px-8 py-4 text-sm font-bold uppercase tracking-widest transition-all duration-200;
+    font-family: var(--font-display);
+    background-color: transparent;
+    color: var(--color-neon-pink);
+    border: 2px solid var(--color-neon-pink);
+    box-shadow: 0 0 10px rgba(255, 0, 110, 0.3), inset 0 0 10px rgba(255, 0, 110, 0.1);
+  }
+
+  .btn-neon:hover {
+    background-color: var(--color-neon-pink);
+    color: var(--color-bg-dark);
+    box-shadow: 0 0 30px rgba(255, 0, 110, 0.6);
+  }
+
+  .section-title {
+    @apply text-4xl md:text-5xl lg:text-7xl font-bold mb-4;
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: -0.03em;
+  }
+
+  .section-subtitle {
+    @apply text-base md:text-lg max-w-2xl;
+    color: var(--color-text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+  }
+
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Card Industrial */
+  .card {
+    @apply overflow-hidden transition-all duration-300;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-metal);
+  }
+
+  .card:hover {
+    border-color: var(--color-neon-blue);
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+  }
+
+  /* Badge Raw */
+  .badge {
+    @apply inline-block px-3 py-1 text-xs font-bold uppercase tracking-widest;
+    font-family: var(--font-mono);
+    background-color: var(--color-neon-pink);
+    color: var(--color-bg-dark);
+  }
+
+  .badge-blue {
+    background-color: var(--color-neon-blue);
+  }
+
+  .badge-outline {
+    background-color: transparent;
+    border: 1px solid var(--color-neon-blue);
+    color: var(--color-neon-blue);
+  }
+
+  /* Glitch Effect */
+  .glitch {
+    position: relative;
+  }
+  .glitch:hover {
+    animation: glitch 0.3s ease;
+  }
+
+  /* Neon Glow */
+  .neon-glow {
+    text-shadow:
+      0 0 5px var(--color-neon-blue),
+      0 0 10px var(--color-neon-blue),
+      0 0 20px var(--color-neon-blue);
+  }
+
+  .neon-glow-pink {
+    text-shadow:
+      0 0 5px var(--color-neon-pink),
+      0 0 10px var(--color-neon-pink),
+      0 0 20px var(--color-neon-pink);
+  }
+
+  /* Divider Industrial */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-metal), transparent);
+  }
+
+  .divider-neon {
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--color-neon-blue), transparent);
+    box-shadow: 0 0 10px var(--color-neon-blue);
+  }
+}
+
+/* ===== ANIMATIONS ===== */
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.6s ease-out forwards;
+  }
+
+  .animate-flicker {
+    animation: flicker 2s infinite;
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  /* Gradient text */
+  .text-gradient {
+    background: linear-gradient(135deg, var(--color-neon-blue), var(--color-neon-pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes glitch {
+  0%, 100% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(-2px, -2px); }
+  60% { transform: translate(2px, 2px); }
+  80% { transform: translate(2px, -2px); }
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+  52% { opacity: 1; }
+  54% { opacity: 0.9; }
+}
+
+/* Form Inputs - Industrial */
+input, textarea, select {
+  background-color: var(--color-bg-mid);
+  border: 1px solid var(--color-metal);
+  color: var(--color-text-primary);
+  font-family: var(--font-mono);
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: var(--color-neon-blue);
+  outline: none;
+  box-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+}
+
+input::placeholder, textarea::placeholder {
+  color: var(--color-text-muted);
+}

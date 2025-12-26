@@ -1,0 +1,74 @@
+---
+// Language Switcher Component
+import { languages, getLangFromUrl, convertPathToLang, type Lang } from '../../i18n/translations';
+
+const currentLang = getLangFromUrl(Astro.url);
+const currentPath = Astro.url.pathname;
+---
+
+<div class="relative">
+  <button
+    id="lang-toggle"
+    class="flex items-center gap-1 px-2 py-1 font-mono text-xs uppercase tracking-wider border transition-all duration-300 hover:border-[var(--color-neon-orange)] hover:shadow-[0_0_10px_rgba(255,107,53,0.3)]"
+    style="color: var(--color-text-secondary); border-color: var(--color-metal); background-color: var(--color-bg-mid);"
+    aria-label="Cambia lingua"
+    aria-expanded="false"
+  >
+    <span class="w-4 text-center" style="color: var(--color-neon-orange);">{currentLang.toUpperCase()}</span>
+    <svg class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+    </svg>
+  </button>
+
+  <div
+    id="lang-dropdown"
+    class="hidden absolute right-0 top-full mt-1 min-w-[100px] border shadow-lg z-50"
+    style="background-color: var(--color-bg-mid); border-color: var(--color-metal);"
+  >
+    {Object.entries(languages).map(([lang, label]) => {
+      const targetPath = convertPathToLang(currentPath, lang as Lang);
+      const isActive = lang === currentLang;
+      return (
+        <a
+          href={targetPath}
+          class:list={[
+            "block px-3 py-2 font-mono text-xs uppercase tracking-wider transition-all hover:bg-[var(--color-surface)]",
+            isActive ? "text-[var(--color-neon-orange)]" : "text-[var(--color-text-secondary)] hover:text-[var(--color-neon-orange)]"
+          ]}
+        >
+          <span class="inline-block w-6">{lang.toUpperCase()}</span>
+          <span class="text-[10px] opacity-60">{label}</span>
+        </a>
+      );
+    })}
+  </div>
+</div>
+
+<script>
+  const langToggle = document.getElementById('lang-toggle');
+  const langDropdown = document.getElementById('lang-dropdown');
+
+  langToggle?.addEventListener('click', () => {
+    const isOpen = !langDropdown?.classList.contains('hidden');
+    langDropdown?.classList.toggle('hidden');
+    langToggle.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+
+    // Rotate arrow
+    const arrow = langToggle.querySelector('svg');
+    if (arrow) {
+      arrow.style.transform = isOpen ? '' : 'rotate(180deg)';
+    }
+  });
+
+  // Close dropdown when clicking outside
+  document.addEventListener('click', (e) => {
+    if (!langToggle?.contains(e.target as Node) && !langDropdown?.contains(e.target as Node)) {
+      langDropdown?.classList.add('hidden');
+      langToggle?.setAttribute('aria-expanded', 'false');
+      const arrow = langToggle?.querySelector('svg');
+      if (arrow) {
+        (arrow as HTMLElement).style.transform = '';
+      }
+    }
+  });
+</script>

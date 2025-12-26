@@ -1,0 +1,136 @@
+---
+// Process Section - Industrial Style
+import { getLangFromUrl } from '../../i18n/translations';
+
+const lang = getLangFromUrl(Astro.url);
+
+const content = {
+  it: {
+    subtitle: '// Il Processo',
+    title1: 'Dalla',
+    title2: 'Materia Grezza',
+    title3: 'All\'Arte',
+    description: 'Ogni anello è il risultato di ore di lavoro manuale.',
+    highlight: 'Nessuna macchina. Nessuna replica.',
+    ending: 'Solo mani, fuoco, e pazienza.',
+    imgLabels: ['// Materia', '// Fusione', '// Forgia', '// Dettaglio'],
+    steps: [
+      { title: 'Recupero', description: 'Selezione di scarti metallici, resine, legno e materiali destinati alla discarica.' },
+      { title: 'Forgiatura', description: 'Lavorazione manuale a caldo e a freddo. Ogni pezzo prende forma sotto le mie mani.' },
+      { title: 'Fusione', description: 'Colate di resina, inclusioni, stratificazioni. Chimica e arte si incontrano.' },
+      { title: 'Rifinitura', description: 'Levigatura, lucidatura, dettagli finali. Il grezzo diventa prezioso.' },
+    ],
+  },
+  en: {
+    subtitle: '// The Process',
+    title1: 'From',
+    title2: 'Raw Material',
+    title3: 'To Art',
+    description: 'Every ring is the result of hours of manual work.',
+    highlight: 'No machines. No replicas.',
+    ending: 'Just hands, fire, and patience.',
+    imgLabels: ['// Matter', '// Fusion', '// Forge', '// Detail'],
+    steps: [
+      { title: 'Recovery', description: 'Selection of metal scraps, resins, wood and materials destined for landfill.' },
+      { title: 'Forging', description: 'Manual hot and cold working. Each piece takes shape under my hands.' },
+      { title: 'Casting', description: 'Resin pours, inclusions, layering. Chemistry and art meet.' },
+      { title: 'Finishing', description: 'Sanding, polishing, final details. The raw becomes precious.' },
+    ],
+  },
+};
+
+const c = content[lang];
+const icons = ['⟨ ⟩', '{ }', '[ ]', '< >'];
+---
+
+<section class="py-20 md:py-28" style="background-color: var(--color-bg-mid);">
+  <div class="container-custom">
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
+      <!-- Text Content -->
+      <div>
+        <span class="font-mono text-xs uppercase tracking-widest mb-4 block" style="color: var(--color-neon-orange);">
+          {c.subtitle}
+        </span>
+        <h2 class="section-title" style="color: var(--color-text-primary);">
+          {c.title1}<br />{c.title2}<br />{c.title3}
+        </h2>
+        <p class="font-mono text-sm mt-6 mb-10" style="color: var(--color-text-secondary);">
+          {c.description}
+          <span style="color: var(--color-neon-pink);"> {c.highlight}</span>
+          {c.ending}
+        </p>
+
+        <!-- Steps -->
+        <div class="space-y-6">
+          {c.steps.map((step, index) => (
+            <div class="flex gap-4 group">
+              <!-- Number box -->
+              <div
+                class="flex-shrink-0 w-14 h-14 flex items-center justify-center border transition-all duration-300 group-hover:border-[var(--color-neon-blue)] group-hover:shadow-[0_0_15px_rgba(0,212,255,0.2)]"
+                style="border-color: var(--color-metal); background-color: var(--color-bg-dark);"
+              >
+                <span class="font-mono text-sm font-bold group-hover:text-[var(--color-neon-blue)] transition-colors" style="color: var(--color-text-secondary);">
+                  0{index + 1}
+                </span>
+              </div>
+
+              <div class="flex-grow pt-1">
+                <h3 class="font-display text-lg font-bold uppercase group-hover:text-[var(--color-neon-blue)] transition-colors" style="color: var(--color-text-primary);">
+                  {step.title}
+                  <span class="font-mono text-xs ml-2" style="color: var(--color-metal);">{icons[index]}</span>
+                </h3>
+                <p class="font-mono text-xs mt-1" style="color: var(--color-text-muted);">
+                  {step.description}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Image Grid -->
+      <div class="grid grid-cols-2 gap-4">
+        <div class="space-y-4">
+          <div
+            class="aspect-[4/5] relative overflow-hidden border"
+            style="background-color: var(--color-bg-dark); border-color: var(--color-metal);"
+          >
+            <div class="absolute inset-0 opacity-30" style="background: radial-gradient(circle at 30% 70%, var(--color-neon-blue) 0%, transparent 50%);"></div>
+            <span class="absolute top-3 left-3 font-mono text-[10px] uppercase tracking-widest" style="color: var(--color-neon-blue);">
+              {c.imgLabels[0]}
+            </span>
+          </div>
+          <div
+            class="aspect-square relative overflow-hidden border"
+            style="background-color: var(--color-bg-dark); border-color: var(--color-metal);"
+          >
+            <div class="absolute inset-0 opacity-30" style="background: radial-gradient(circle at 70% 30%, var(--color-neon-pink) 0%, transparent 50%);"></div>
+            <span class="absolute top-3 left-3 font-mono text-[10px] uppercase tracking-widest" style="color: var(--color-neon-pink);">
+              {c.imgLabels[1]}
+            </span>
+          </div>
+        </div>
+        <div class="space-y-4 pt-8">
+          <div
+            class="aspect-square relative overflow-hidden border"
+            style="background-color: var(--color-bg-dark); border-color: var(--color-metal);"
+          >
+            <div class="absolute inset-0 opacity-30" style="background: radial-gradient(circle at 50% 50%, var(--color-neon-orange) 0%, transparent 50%);"></div>
+            <span class="absolute top-3 left-3 font-mono text-[10px] uppercase tracking-widest" style="color: var(--color-neon-orange);">
+              {c.imgLabels[2]}
+            </span>
+          </div>
+          <div
+            class="aspect-[4/5] relative overflow-hidden border"
+            style="background-color: var(--color-bg-dark); border-color: var(--color-metal);"
+          >
+            <div class="absolute inset-0 opacity-30" style="background: radial-gradient(circle at 70% 70%, var(--color-neon-green) 0%, transparent 50%);"></div>
+            <span class="absolute top-3 left-3 font-mono text-[10px] uppercase tracking-widest" style="color: var(--color-neon-green);">
+              {c.imgLabels[3]}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

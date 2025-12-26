@@ -1,0 +1,118 @@
+---
+// Materials Section - Industrial Style
+import { getLangFromUrl } from '../../i18n/translations';
+
+const lang = getLangFromUrl(Astro.url);
+
+const content = {
+  it: {
+    subtitle: '// Materia Prima',
+    title1: 'Materiali',
+    title2: 'Recuperati',
+    description: 'Ogni creazione nasce da scarti industriali e materiali destinati all\'oblio.',
+    highlight: 'Nulla va sprecato.',
+    tagline: 'Sostenibilità attraverso il riuso creativo',
+    materials: [
+      { name: 'Metallo Recuperato', description: 'Leghe metalliche forgiate da scarti industriali' },
+      { name: 'Resina Epossidica', description: 'Colate stratificate con pigmenti e inclusioni' },
+      { name: 'Legno & Osso', description: 'Materiali organici recuperati e lavorati' },
+      { name: 'Pigmenti & Plastiche', description: 'Colorazioni uniche da materiali riciclati' },
+    ],
+  },
+  en: {
+    subtitle: '// Raw Materials',
+    title1: 'Reclaimed',
+    title2: 'Materials',
+    description: 'Every creation is born from industrial scraps and materials destined for oblivion.',
+    highlight: 'Nothing goes to waste.',
+    tagline: 'Sustainability through creative reuse',
+    materials: [
+      { name: 'Reclaimed Metal', description: 'Metal alloys forged from industrial scraps' },
+      { name: 'Epoxy Resin', description: 'Layered casts with pigments and inclusions' },
+      { name: 'Wood & Bone', description: 'Recovered and processed organic materials' },
+      { name: 'Pigments & Plastics', description: 'Unique colorations from recycled materials' },
+    ],
+  },
+};
+
+const c = content[lang];
+const icons = ['Fe', 'Rx', 'Or', 'Pg'];
+const colors = ['var(--color-neon-blue)', 'var(--color-neon-pink)', 'var(--color-neon-orange)', 'var(--color-neon-green)'];
+---
+
+<section class="py-20 md:py-28 relative" style="background-color: var(--color-bg-dark);">
+  <!-- Grid texture overlay -->
+  <div class="absolute inset-0 texture-grid opacity-30"></div>
+
+  <div class="container-custom relative z-10">
+    <!-- Header -->
+    <div class="text-center mb-16">
+      <span class="font-mono text-xs uppercase tracking-widest mb-4 block" style="color: var(--color-neon-pink);">
+        {c.subtitle}
+      </span>
+      <h2 class="section-title" style="color: var(--color-text-primary);">
+        {c.title1}<br />{c.title2}
+      </h2>
+      <p class="font-mono text-sm max-w-xl mx-auto mt-4" style="color: var(--color-text-secondary);">
+        {c.description}
+        <span style="color: var(--color-neon-blue);"> {c.highlight}</span>
+      </p>
+    </div>
+
+    <!-- Materials Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+      {c.materials.map((material, index) => (
+        <div
+          class="group card p-6 relative overflow-hidden"
+          style={`animation-delay: ${index * 0.1}s`}
+        >
+          <!-- Chemical symbol style icon -->
+          <div
+            class="w-16 h-16 flex items-center justify-center mb-4 font-display text-2xl font-bold border-2 transition-all duration-300 group-hover:shadow-[0_0_20px_rgba(0,212,255,0.3)]"
+            style={`color: ${colors[index]}; border-color: ${colors[index]};`}
+          >
+            {icons[index]}
+          </div>
+
+          <h3
+            class="font-display text-lg font-bold uppercase mb-2 transition-colors"
+            style="color: var(--color-text-primary);"
+          >
+            {material.name}
+          </h3>
+
+          <p class="font-mono text-xs" style="color: var(--color-text-muted);">
+            {material.description}
+          </p>
+
+          <!-- Corner accent -->
+          <div class="absolute top-0 right-0 w-8 h-8">
+            <div
+              class="absolute top-0 right-0 w-full h-[2px] transition-colors"
+              style={`background-color: ${colors[index]}; opacity: 0.3;`}
+            ></div>
+            <div
+              class="absolute top-0 right-0 h-full w-[2px] transition-colors"
+              style={`background-color: ${colors[index]}; opacity: 0.3;`}
+            ></div>
+          </div>
+
+          <!-- Index number -->
+          <span
+            class="absolute bottom-4 right-4 font-mono text-xs opacity-30"
+            style="color: var(--color-text-muted);"
+          >
+            0{index + 1}
+          </span>
+        </div>
+      ))}
+    </div>
+
+    <!-- Bottom tagline -->
+    <div class="mt-12 text-center">
+      <p class="font-mono text-xs uppercase tracking-widest" style="color: var(--color-text-muted);">
+        <span style="color: var(--color-neon-green);">♻</span> {c.tagline}
+      </p>
+    </div>
+  </div>
+</section>

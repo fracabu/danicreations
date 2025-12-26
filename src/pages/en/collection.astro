@@ -1,0 +1,187 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const categories = [
+  { id: 'all', label: 'All' },
+  { id: 'resin', label: 'Resin' },
+  { id: 'metal', label: 'Metal' },
+  { id: 'mix', label: 'Mix' },
+  { id: 'inclusions', label: 'Inclusions' },
+];
+
+const placeholderProducts = [
+  { title: 'Ocean Blue', category: 'resin', slug: 'ocean-blue-ring', color: '#00D4FF' },
+  { title: 'Ruby Red', category: 'resin', slug: 'ruby-red-ring', color: '#FF006E' },
+  { title: 'Bold Fuchsia', category: 'resin', slug: 'bold-fuchsia-ring', color: '#FF006E' },
+  { title: 'Sunset Orange', category: 'resin', slug: 'sunset-orange-ring', color: '#FF6B35' },
+  { title: 'Forest Green', category: 'resin', slug: 'forest-green-ring', color: '#39FF14' },
+  { title: 'Gold & Resin', category: 'mix', slug: 'gold-resin-ring', color: '#00D4FF' },
+  { title: 'Geometric Silver', category: 'mix', slug: 'geometric-silver-ring', color: '#A0A0A0' },
+  { title: 'Black Engraved', category: 'mix', slug: 'black-engraved-ring', color: '#FF006E' },
+  { title: 'Marbled', category: 'inclusions', slug: 'marbled-ring', color: '#FF6B35' },
+  { title: 'Rainbow Swirl', category: 'inclusions', slug: 'rainbow-swirl-ring', color: '#39FF14' },
+  { title: 'Silver Curve', category: 'metal', slug: 'silver-curve-ring', color: '#A0A0A0' },
+  { title: 'Minimal Steel', category: 'metal', slug: 'minimal-steel-ring', color: '#00D4FF' },
+];
+---
+
+<BaseLayout
+  title="Collection"
+  description="Discover DaniCreations' handcrafted ring collection. Unique pieces hand-forged from reclaimed materials."
+>
+  <!-- Hero -->
+  <section class="py-12 md:py-16 relative" style="background-color: var(--color-bg-dark);">
+    <div class="absolute inset-0 texture-grid opacity-20"></div>
+
+    <div class="container-custom relative z-10 text-center">
+      <span class="font-mono text-xs uppercase tracking-widest mb-4 block" style="color: var(--color-neon-blue);">
+        // Archive
+      </span>
+      <h1 class="section-title" style="color: var(--color-text-primary);">The Collection</h1>
+      <p class="font-mono text-sm max-w-xl mx-auto mt-4" style="color: var(--color-text-secondary);">
+        Every piece is unique. <span style="color: var(--color-neon-pink);">Zero replicas. Zero molds.</span> Hand-forged in my Roman workshop.
+      </p>
+    </div>
+  </section>
+
+  <!-- Filters & Products -->
+  <section class="py-12 md:py-20" style="background-color: var(--color-bg-mid);">
+    <div class="container-custom">
+      <!-- Filter Tabs -->
+      <div class="flex flex-wrap justify-center gap-2 mb-12" id="filter-container">
+        {categories.map((cat) => (
+          <button
+            class="filter-btn px-4 py-2 font-mono text-xs uppercase tracking-wider border transition-all duration-300 hover:border-[var(--color-neon-blue)] hover:text-[var(--color-neon-blue)]"
+            style="border-color: var(--color-metal); color: var(--color-text-secondary); background-color: var(--color-bg-dark);"
+            data-category={cat.id}
+            data-active={cat.id === 'all' ? 'true' : 'false'}
+          >
+            {cat.label}
+          </button>
+        ))}
+      </div>
+
+      <!-- Products Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4" id="products-grid">
+        {placeholderProducts.map((product, index) => (
+          <a
+            href={`/en/products/${product.slug}`}
+            class="product-card group card p-0 overflow-hidden"
+            data-category={product.category}
+          >
+            <!-- Image -->
+            <div class="aspect-square relative overflow-hidden" style="background-color: var(--color-bg-dark);">
+              <!-- Color gradient -->
+              <div
+                class="absolute inset-0 opacity-30 group-hover:opacity-50 transition-opacity duration-300"
+                style={`background: radial-gradient(circle at 50% 50%, ${product.color}40, transparent 70%);`}
+              ></div>
+
+              <!-- Badge -->
+              <span class="badge absolute top-3 left-3 z-10">
+                #{String(index + 1).padStart(3, '0')}
+              </span>
+
+              <!-- Category tag -->
+              <span class="badge-outline absolute top-3 right-3 z-10 text-[10px]">
+                {product.category}
+              </span>
+
+              <!-- Hover overlay -->
+              <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300" style="background-color: rgba(13, 13, 13, 0.8);">
+                <span class="font-mono text-sm uppercase tracking-widest" style="color: var(--color-neon-blue);">
+                  [ Open ]
+                </span>
+              </div>
+
+              <!-- Corner accent -->
+              <div class="absolute bottom-0 right-0 w-12 h-12">
+                <div class="absolute bottom-0 right-0 w-full h-[2px] group-hover:bg-[var(--color-neon-blue)] transition-colors" style="background-color: var(--color-metal);"></div>
+                <div class="absolute bottom-0 right-0 h-full w-[2px] group-hover:bg-[var(--color-neon-blue)] transition-colors" style="background-color: var(--color-metal);"></div>
+              </div>
+            </div>
+
+            <!-- Content -->
+            <div class="p-4" style="border-top: 1px solid var(--color-metal);">
+              <h3 class="font-display text-lg font-bold uppercase group-hover:text-[var(--color-neon-blue)] transition-colors" style="color: var(--color-text-primary);">
+                {product.title}
+              </h3>
+              <p class="font-mono text-xs mt-1" style="color: var(--color-text-muted);">
+                Unique piece - Available
+              </p>
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <!-- Empty State (hidden by default) -->
+      <div id="empty-state" class="hidden text-center py-12">
+        <p class="font-mono text-sm" style="color: var(--color-text-muted);">
+          No pieces found in this category.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-16 relative" style="background-color: var(--color-bg-dark);">
+    <div class="container-custom text-center">
+      <h2 class="text-2xl md:text-3xl font-display font-bold uppercase mb-4" style="color: var(--color-text-primary);">
+        Can't Find What<br />You're Looking For?
+      </h2>
+      <p class="font-mono text-sm mb-6 max-w-xl mx-auto" style="color: var(--color-text-secondary);">
+        I can forge a custom piece just for you.
+        <span style="color: var(--color-neon-pink);">Tell me your idea.</span>
+      </p>
+      <a href="/en/custom" class="btn-primary">
+        Request Custom
+      </a>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const productCards = document.querySelectorAll('.product-card');
+  const emptyState = document.getElementById('empty-state');
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const category = btn.getAttribute('data-category');
+
+      // Update active state
+      filterBtns.forEach(b => {
+        b.setAttribute('data-active', 'false');
+        (b as HTMLElement).style.borderColor = 'var(--color-metal)';
+        (b as HTMLElement).style.color = 'var(--color-text-secondary)';
+      });
+      btn.setAttribute('data-active', 'true');
+      (btn as HTMLElement).style.borderColor = 'var(--color-neon-blue)';
+      (btn as HTMLElement).style.color = 'var(--color-neon-blue)';
+
+      // Filter products
+      let visibleCount = 0;
+      productCards.forEach(card => {
+        const cardCategory = card.getAttribute('data-category');
+        if (category === 'all' || cardCategory === category) {
+          (card as HTMLElement).style.display = 'block';
+          visibleCount++;
+        } else {
+          (card as HTMLElement).style.display = 'none';
+        }
+      });
+
+      // Show/hide empty state
+      if (emptyState) {
+        emptyState.classList.toggle('hidden', visibleCount > 0);
+      }
+    });
+  });
+
+  // Set initial active state styling
+  const activeBtn = document.querySelector('.filter-btn[data-active="true"]') as HTMLElement;
+  if (activeBtn) {
+    activeBtn.style.borderColor = 'var(--color-neon-blue)';
+    activeBtn.style.color = 'var(--color-neon-blue)';
+  }
+</script>

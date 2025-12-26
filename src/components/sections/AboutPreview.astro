@@ -1,0 +1,131 @@
+---
+// About Preview Section - Industrial Style
+import { getLangFromUrl, getRouteForLang } from '../../i18n/translations';
+
+const lang = getLangFromUrl(Astro.url);
+const langPrefix = lang === 'it' ? '' : `/${lang}`;
+const aboutRoute = langPrefix + getRouteForLang('/chi-sono', lang);
+
+const content = {
+  it: {
+    tag: '[ L\'Artigiano ]',
+    subtitle: '// Chi Sono',
+    name: 'Daniele',
+    surname: 'Pellegri',
+    quote1: '"Recupero quello che altri scartano.',
+    quote2: 'Lo trasformo in qualcosa che dura per sempre."',
+    para1: 'Da Roma, con le mani sporche di resina e metallo. Ogni anello che creo nasce da materiali destinati all\'oblio: scarti industriali, leghe dimenticate, frammenti di un mondo che butta troppo.',
+    para2: 'Lavoro da solo, senza macchinari industriali. Solo fuoco, utensili manuali, e la pazienza di chi sa che ogni pezzo deve essere',
+    unique: 'unico',
+    stat1: 'Handmade',
+    stat2: 'Italia',
+    stat3: 'Pezzi Unici',
+    cta: 'La Mia Storia →',
+  },
+  en: {
+    tag: '[ The Artisan ]',
+    subtitle: '// About Me',
+    name: 'Daniele',
+    surname: 'Pellegri',
+    quote1: '"I reclaim what others discard.',
+    quote2: 'I transform it into something that lasts forever."',
+    para1: 'From Rome, with hands stained with resin and metal. Every ring I create is born from materials destined for oblivion: industrial scraps, forgotten alloys, fragments of a world that throws away too much.',
+    para2: 'I work alone, without industrial machinery. Just fire, hand tools, and the patience of someone who knows that every piece must be',
+    unique: 'unique',
+    stat1: 'Handmade',
+    stat2: 'Italy',
+    stat3: 'Unique Pieces',
+    cta: 'My Story →',
+  },
+};
+
+const c = content[lang];
+---
+
+<section class="py-20 md:py-28 relative overflow-hidden" style="background-color: var(--color-bg-dark);">
+  <!-- Diagonal lines background -->
+  <div class="absolute inset-0 opacity-5">
+    <div class="absolute inset-0" style="background-image: repeating-linear-gradient(45deg, var(--color-text-primary) 0, var(--color-text-primary) 1px, transparent 0, transparent 50%); background-size: 20px 20px;"></div>
+  </div>
+
+  <div class="container-custom relative z-10">
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+      <!-- Image -->
+      <div class="relative order-2 lg:order-1">
+        <div
+          class="aspect-[4/5] relative overflow-hidden border"
+          style="background-color: var(--color-bg-mid); border-color: var(--color-metal);"
+        >
+          <!-- Artisan Photo -->
+          <img
+            src="/images/dani-about.jpg"
+            alt="Daniele Pellegri"
+            class="absolute inset-0 w-full h-full object-cover"
+          />
+
+          <!-- Corner brackets -->
+          <div class="absolute top-4 left-4 w-8 h-8 border-l-2 border-t-2" style="border-color: var(--color-neon-blue);"></div>
+          <div class="absolute top-4 right-4 w-8 h-8 border-r-2 border-t-2" style="border-color: var(--color-neon-blue);"></div>
+          <div class="absolute bottom-4 left-4 w-8 h-8 border-l-2 border-b-2" style="border-color: var(--color-neon-pink);"></div>
+          <div class="absolute bottom-4 right-4 w-8 h-8 border-r-2 border-b-2" style="border-color: var(--color-neon-pink);"></div>
+        </div>
+
+        <!-- Decorative elements -->
+        <div class="absolute -bottom-4 -right-4 w-full h-full border -z-10" style="border-color: var(--color-metal);"></div>
+
+        <!-- Tag -->
+        <div class="absolute -top-3 left-6 px-3 py-1" style="background-color: var(--color-bg-dark);">
+          <span class="font-mono text-[10px] uppercase tracking-widest" style="color: var(--color-neon-blue);">
+            {c.tag}
+          </span>
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div class="order-1 lg:order-2">
+        <span class="font-mono text-xs uppercase tracking-widest mb-4 block" style="color: var(--color-neon-pink);">
+          {c.subtitle}
+        </span>
+
+        <h2 class="section-title" style="color: var(--color-text-primary);">
+          {c.name}<br />{c.surname}
+        </h2>
+
+        <div class="mt-6 mb-8 p-4 border-l-2" style="border-color: var(--color-neon-blue);">
+          <p class="font-mono text-sm italic" style="color: var(--color-text-secondary);">
+            {c.quote1}
+            <span style="color: var(--color-neon-pink);"> {c.quote2}</span>
+          </p>
+        </div>
+
+        <p class="font-mono text-sm mb-4" style="color: var(--color-text-muted);">
+          {c.para1}
+        </p>
+
+        <p class="font-mono text-sm mb-8" style="color: var(--color-text-muted);">
+          {c.para2} <span style="color: var(--color-neon-orange);">{c.unique}</span>.
+        </p>
+
+        <!-- Stats -->
+        <div class="grid grid-cols-3 gap-4 mb-8 p-4 border" style="border-color: var(--color-metal); background-color: var(--color-bg-mid);">
+          <div class="text-center">
+            <div class="font-display text-2xl font-bold" style="color: var(--color-neon-blue);">100%</div>
+            <div class="font-mono text-[10px] uppercase" style="color: var(--color-text-muted);">{c.stat1}</div>
+          </div>
+          <div class="text-center border-x" style="border-color: var(--color-metal);">
+            <div class="font-display text-2xl font-bold" style="color: var(--color-neon-pink);">Roma</div>
+            <div class="font-mono text-[10px] uppercase" style="color: var(--color-text-muted);">{c.stat2}</div>
+          </div>
+          <div class="text-center">
+            <div class="font-display text-2xl font-bold" style="color: var(--color-neon-orange);">∞</div>
+            <div class="font-mono text-[10px] uppercase" style="color: var(--color-text-muted);">{c.stat3}</div>
+          </div>
+        </div>
+
+        <a href={aboutRoute} class="btn-primary">
+          {c.cta}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
